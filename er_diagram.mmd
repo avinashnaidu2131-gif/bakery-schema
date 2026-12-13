@@ -1,0 +1,43 @@
+erDiagram
+    customers ||--o{ orders : places
+    categories ||--o{ products : groups
+    orders ||--o{ order_items : contains
+    products ||--o{ order_items : "appears in"
+    orders ||--o{ payments : "paid by"
+
+    customers {
+        int customer_id PK
+        text full_name
+        text phone UK
+    }
+    categories {
+        int category_id PK
+        text category_name UK
+    }
+    products {
+        int product_id PK
+        int category_id FK
+        text product_name UK
+        real price
+        int is_available
+    }
+    orders {
+        int order_id PK
+        int customer_id FK
+        text order_date
+        text due_date
+        text status
+    }
+    order_items {
+        int order_id PK, FK
+        int product_id PK, FK
+        int quantity
+        real unit_price
+    }
+    payments {
+        int payment_id PK
+        int order_id FK
+        real amount
+        text method
+        text paid_on
+    }
